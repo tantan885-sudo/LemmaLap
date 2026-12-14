@@ -30,12 +30,23 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:va
 .theme-toggle{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:10px;font-size:1.25rem}
 .theme-toggle:hover,.menu-toggle:hover{background:var(--bg)}
 @media (max-width:768px){
-  .menu-toggle{display:block}
-  nav{display:none;width:100%;flex-basis:100%}
-  nav.active{display:block}
+  .menu-toggle{display:grid;place-items:center;width:2.75rem;height:2.75rem}
+  nav{display:block;width:100%;flex-basis:100%;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .35s ease,opacity .25s ease,visibility .35s}
+  nav.active{max-height:24rem;opacity:1;visibility:visible}
   nav ul{flex-direction:column;gap:.5rem;padding:.5rem 0}
   nav ul ul{position:static;display:flex;flex-direction:column;border:0;padding-left:1rem;background:transparent}
 }
+.menu-icon{position:relative;display:block;width:1.35rem;height:1rem}
+.menu-icon span{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform .3s ease,top .3s ease,opacity .2s ease}
+.menu-icon span:nth-child(1){top:0}
+.menu-icon span:nth-child(2){top:calc(50% - 1px)}
+.menu-icon span:nth-child(3){top:calc(100% - 2px)}
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(1){top:calc(50% - 1px);transform:rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2){opacity:0;transform:scaleX(.4)}
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(3){top:calc(50% - 1px);transform:rotate(-45deg)}
+.theme-icon{display:inline-block;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.theme-toggle[aria-pressed="true"] .theme-icon{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){nav,.menu-icon span,.theme-icon{transition:none!important}}
 
 nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.25rem;flex-wrap:wrap}
 nav li{position:relative}
@@ -145,15 +156,94 @@ footer{border-top:1px solid var(--line);text-align:center;padding:1.5rem;color:v
 #maths-exams>*{position:relative;z-index:1}
 #maths-exams .list{max-width:34rem;margin-inline:auto;text-align:left}
 @media(max-width:640px){#maths-exams{min-height:20rem;padding:2rem 1rem}#maths-exams::before{width:58%;opacity:.75}#maths-exams::after{background:linear-gradient(90deg,var(--surface) 0%,var(--surface) 35%,transparent 100%)}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Lively buttons */
+.btn,.btn-getstart,.btn-outline,.list a,a.note,.tile,.later-btn,.theme-toggle,.menu-toggle,nav a{transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,filter .2s,border-color .2s,background-color .2s}
+@media (hover:hover){
+.btn:hover,.btn-getstart:hover,.btn-outline:hover,.tile:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 10px 22px rgba(15,111,130,.35);filter:brightness(1.08)}
+.list a:hover,a.note:hover{transform:translateX(6px);box-shadow:0 6px 16px rgba(15,111,130,.22)}
+.theme-toggle:hover{transform:rotate(20deg) scale(1.15)}
+nav a:hover{transform:translateY(-2px)}
+}
+.btn:active,.btn-getstart:active,.btn-outline:active,.list a:active,a.note:active,.tile:active,.later-btn:active,.theme-toggle:active,.menu-toggle:active,nav a:active{transform:scale(.94);transition-duration:.08s}
+.btn-getstart{position:relative;overflow:hidden;animation:glow 2.2s ease-in-out infinite}
+.btn-getstart::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 4px 12px rgba(79,195,214,.3)}50%{box-shadow:0 4px 26px rgba(79,195,214,.85)}}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+/* Extra lively */
+.btn-getstart{animation:glow 1.6s ease-in-out infinite,bounce 1.6s ease-in-out infinite}
+.btn,.btn-outline{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:sweep 2.8s linear infinite}
+.tile{animation:float 3s ease-in-out infinite}
+.tile+.tile{animation-delay:-1.5s}
+.tile img{transition:transform .5s}.tile:hover img,.tile:active img{transform:scale(1.15)}
+.view.on .list li,.view.on a.note{animation:pop .5s cubic-bezier(.34,1.56,.64,1) backwards}
+.view.on li:nth-child(2),.view.on a.note:nth-of-type(2){animation-delay:.08s}
+.view.on li:nth-child(3),.view.on a.note:nth-of-type(3){animation-delay:.16s}
+.view.on li:nth-child(n+4),.view.on a.note:nth-of-type(n+4){animation-delay:.24s}
+.float-donate{animation:wiggle 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes pop{from{opacity:0;scale:.8;translate:0 16px}}
+@keyframes wiggle{0%,60%,100%{rotate:0deg;scale:1}68%{rotate:-8deg;scale:1.12}76%{rotate:8deg;scale:1.12}84%{rotate:-5deg}92%{rotate:3deg}}
+/* Living logo */
+.logo img{animation:logo-live 3s ease-in-out infinite;transition:scale .3s}
+.logo:hover img,.logo:active img{scale:1.15}
+.logo{background:none;-webkit-text-fill-color:initial;animation:none}
+.logo-text{display:inline-flex;gap:0;color:var(--ink)}
+.logo-text span{display:inline-block;background:linear-gradient(90deg,var(--ink) 30%,var(--baby-blue) 45%,var(--accent) 55%,var(--ink) 70%) 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:logo-text 4s linear infinite,logo-letter-wave 1.2s ease-in-out infinite}
+.logo-text span:nth-child(2){animation-delay:.08s,.08s}
+.logo-text span:nth-child(3){animation-delay:.16s,.16s}
+.logo-text span:nth-child(4){animation-delay:.24s,.24s}
+.logo-text span:nth-child(5){animation-delay:.32s,.32s}
+.logo-text span:nth-child(6){animation-delay:.4s,.4s}
+.logo-text span:nth-child(7){animation-delay:.48s,.48s}
+.logo-text span:nth-child(8){animation-delay:.56s,.56s}
+@keyframes logo-letter-wave{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}}
+@keyframes logo-live{0%,100%{translate:0 0;rotate:-4deg;scale:1}50%{translate:0 -6px;rotate:4deg;scale:1.06}}
+@keyframes logo-text{from{background-position:100% 0}to{background-position:0 0}}
+/* Pro contact sections */
+.cta{position:relative;overflow:hidden;isolation:isolate}
+.cta::before,.contact-banner::after{content:"";position:absolute;inset:-40%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(79,195,214,.45),transparent 30%),radial-gradient(circle at 70% 70%,rgba(242,177,52,.35),transparent 30%);animation:aurora 9s ease-in-out infinite alternate}
+.contact-banner{isolation:isolate}
+.reveal:not(.seen) :is(strong,h2,p,.badge,.btn,.btn-outline){opacity:0}
+.reveal.seen :is(strong,h2,p,.badge){animation:rise .7s ease-out backwards}
+.reveal.seen :is(.btn,.btn-outline){animation:rise .7s cubic-bezier(.34,1.56,.64,1) backwards,sweep 2.8s linear 1s infinite}
+.reveal.seen :is(h2,p){animation-delay:.15s}
+.reveal.seen :is(.btn,.btn-outline){animation-delay:.3s,1s}
+.reveal.seen .btn.alt,.reveal.seen .btn-outline:nth-child(2){animation-delay:.45s,1.3s}
+.reveal.seen .btn-outline:nth-child(3){animation-delay:.6s,1.6s}
+.btn-outline{background-image:linear-gradient(110deg,transparent 35%,rgba(79,195,214,.3) 50%,transparent 65%)}
+@keyframes rise{from{opacity:0;translate:0 36px;scale:.92}}
+@keyframes aurora{from{translate:-12% -8%;rotate:0deg}to{translate:12% 8%;rotate:25deg}}
+/* Stagger the entrance of the Welcome and About Me content. */
+#home .hero h1,#about-me h1{opacity:0;animation:content-enter .7s ease-out .15s forwards}
+#home .hero p,#about-me p{opacity:0;animation:content-enter .7s ease-out .4s forwards}
+#maths-g12::before,#about-me::before,#uhs-mcqs::before,#mcqs-list::before,#maths-exams::before,
+#y3-s1::before,#y3-s2::before,#y4-s1::before,#y4-s2::before,#y5-s1::before,#y5-s2::before,#y6-s1::before,#y6-s2::before,
+#y3-s1-learn::before,#y3-s2-learn::before,#y4-s1-learn::before,#y4-s2-learn::before,#y5-s1-learn::before,#y5-s2-learn::before,#y6-s1-learn::before,#y6-s2-learn::before,
+#y3-s1-test::before,#y3-s2-test::before,#y4-s1-test::before,#y4-s2-test::before,#y5-s1-test::before,#y5-s2-test::before,#y6-s1-test::before,#y6-s2-test::before{animation:illustration-enter .9s ease-out .55s both}
+#home .hero .btn-getstart{animation-delay:.65s,.65s}
+#home .hero .btn-getstart::after{animation-delay:.9s}
+#home>h2,#home>p,#home .exam-cta h2,#home .exam-cta p{opacity:0;animation:content-enter .7s ease-out forwards}
+#home>h2{animation-delay:.55s}
+#home>p{animation-delay:.75s}
+#home .grid .tile:nth-child(1){animation-delay:.95s}
+#home .grid .tile:nth-child(2){animation-delay:1.15s}
+#home .exam-cta h2{animation-delay:1.35s}
+#home .exam-cta p:nth-of-type(1){animation-delay:1.55s}
+#home .exam-cta p:nth-of-type(2){animation-delay:1.75s}
+@keyframes content-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes illustration-enter{from{opacity:0;transform:translateX(28px)}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+#home .hero h1,#home .hero p,#about-me h1,#about-me p,#home>h2,#home>p,#home .exam-cta h2,#home .exam-cta p,.reveal:not(.seen) :is(strong,h2,p,.badge,.btn,.btn-outline){opacity:1!important}}
 </style>
 </head>
 <body>
 <header><div class="bar">
-<a class="logo" href="#home"><img src="https://raw.githubusercontent.com/tantan885-sudo/LemmaLap/refs/heads/main/imsela_remove_bg520.png" alt="LemmaLap Logo">LemmaLap</a>
+<a class="logo" href="#home" aria-label="LemmaLap"><img src="https://raw.githubusercontent.com/tantan885-sudo/LemmaLap/refs/heads/main/imsela_remove_bg520.png" alt=""><span class="logo-text" aria-hidden="true"><span>L</span><span>e</span><span>m</span><span>m</span><span>a</span><span>L</span><span>a</span><span>p</span></span></a>
 <div class="header-actions">
-<button class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
-<button class="theme-toggle" type="button" aria-label="Switch to night mode" title="Switch to night mode" aria-pressed="false">🌙</button>
+<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+<button class="theme-toggle" type="button" aria-label="Switch to night mode" title="Switch to night mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">🌙</span></button>
 </div>
 <nav aria-label="Main"><ul>
 <li><a href="#home" data-v="home">Home</a><ul><li><a href="#about-me" data-v="about-me">About Me</a></li></ul></li>
@@ -242,45 +332,46 @@ footer{border-top:1px solid var(--line);text-align:center;padding:1.5rem;color:v
 document.addEventListener('keydown',function(event){if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='u'){event.preventDefault();event.stopPropagation()}},true);
 document.getElementById('current-year').textContent=new Date().getFullYear();
 (function(){
-var views=document.querySelectorAll('.view'),links=document.querySelectorAll('nav a[data-v]'),par={'mcqs-list':'uhs-mcqs','maths-exams':'maths-g12','y4-s1-test':'uhs-mcqs','y3-s1-test':'uhs-mcqs','y3-s2-test':'uhs-mcqs','y4-s2-test':'uhs-mcqs','y5-s1-test':'uhs-mcqs','y5-s2-test':'uhs-mcqs','y6-s1-test':'uhs-mcqs','y6-s2-test':'uhs-mcqs','y3-s1-learn':'uhs-mcqs','y3-s2-learn':'uhs-mcqs','y4-s1-learn':'uhs-mcqs','y4-s2-learn':'uhs-mcqs','y5-s1-learn':'uhs-mcqs','y5-s2-learn':'uhs-mcqs','y6-s1-learn':'uhs-mcqs','y6-s2-learn':'uhs-mcqs','y3-s1':'uhs-mcqs','y3-s2':'uhs-mcqs','y4-s1':'uhs-mcqs','y4-s2':'uhs-mcqs','y5-s1':'uhs-mcqs','y5-s2':'uhs-mcqs','y6-s1':'uhs-mcqs','y6-s2':'uhs-mcqs'},cta=document.getElementById('cta');
+var views=document.querySelectorAll('.view'),links=document.querySelectorAll('nav a[data-v]'),cta=document.getElementById('cta');
+var par={'mcqs-list':'uhs-mcqs','maths-exams':'maths-g12'};
+views.forEach(function(v){if(/^y[3-6]-s[12]/.test(v.id))par[v.id]='uhs-mcqs'});
 var menuToggle=document.querySelector('.menu-toggle'),nav=document.querySelector('nav');
 var themeToggle=document.querySelector('.theme-toggle'),root=document.documentElement;
 var donatePopup=document.querySelector('[data-donate-popup]');
 if(donatePopup)document.body.appendChild(donatePopup);
-
 function isDarkMode(){return root.dataset.theme==='dark'||(!root.dataset.theme&&window.matchMedia('(prefers-color-scheme: dark)').matches)}
 function updateThemeButton(){
-var dark=isDarkMode();
-if(themeToggle){themeToggle.textContent=dark?'☀️':'🌙';themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'Switch to day mode':'Switch to night mode');themeToggle.title=dark?'Switch to day mode':'Switch to night mode'}
+var dark=isDarkMode(),label=dark?'Switch to day mode':'Switch to night mode';
+if(themeToggle){var themeIcon=themeToggle.querySelector('.theme-icon');if(themeIcon)themeIcon.textContent=dark?'☀️':'🌙';themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',label);themeToggle.title=label}
 }
 try{var savedTheme=localStorage.getItem('lemmaLapTheme');if(savedTheme==='light'||savedTheme==='dark')root.dataset.theme=savedTheme}catch(error){}
 updateThemeButton();
 if(themeToggle)themeToggle.addEventListener('click',function(){root.dataset.theme=isDarkMode()?'light':'dark';try{localStorage.setItem('lemmaLapTheme',root.dataset.theme)}catch(error){}updateThemeButton()});
 var openDonateButtons=document.querySelectorAll('[data-open-donate]');
-
 if(openDonateButtons.length&&donatePopup){
-function showDonatePopup(){donatePopup.classList.add('active')}
-function closeDonatePopup(){donatePopup.classList.remove('active')}
-openDonateButtons.forEach(function(button){button.addEventListener('click',showDonatePopup)});
-donatePopup.querySelectorAll('[data-close-donate]').forEach(function(button){button.addEventListener('click',closeDonatePopup)});
-donatePopup.addEventListener('click',function(event){if(event.target===donatePopup)closeDonatePopup()});
-document.addEventListener('keydown',function(event){if(event.key==='Escape'&&donatePopup.classList.contains('active'))closeDonatePopup()});
+var closeDonatePopup=function(){donatePopup.classList.remove('active')};
+openDonateButtons.forEach(function(b){b.addEventListener('click',function(){donatePopup.classList.add('active')})});
+donatePopup.querySelectorAll('[data-close-donate]').forEach(function(b){b.addEventListener('click',closeDonatePopup)});
+donatePopup.addEventListener('click',function(e){if(e.target===donatePopup)closeDonatePopup()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDonatePopup()});
 var qrImage=donatePopup.querySelector('[data-qr-image]');
 if(qrImage)qrImage.addEventListener('error',function(){qrImage.parentElement.style.display='none'});
 }
-
-// Toggle Hamburger Menu
-if(menuToggle&&nav)menuToggle.addEventListener('click',function(){var isOpen=nav.classList.toggle('active');menuToggle.setAttribute('aria-expanded',String(isOpen));});
-
+if(menuToggle&&nav)menuToggle.addEventListener('click',function(){var isOpen=nav.classList.toggle('active');menuToggle.setAttribute('aria-expanded',String(isOpen));menuToggle.setAttribute('aria-label',isOpen?'Close menu':'Open menu')});
 function show(){
 var id=(location.hash||'#home').slice(1);
 if(!document.getElementById(id))id='home';
 views.forEach(function(v){v.classList.toggle('on',v.id===id)});
-var cur=par[id]||id;if(cta)cta.style.display=id==='contact-us'?'none':'';links.forEach(function(a){if(a.dataset.v===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-if(nav)nav.classList.remove('active');if(menuToggle)menuToggle.setAttribute('aria-expanded','false'); // Close menu on navigation click
+var cur=par[id]||id;if(cta)cta.style.display=id==='contact-us'?'none':'';
+links.forEach(function(a){if(a.dataset.v===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(nav)nav.classList.remove('active');if(menuToggle){menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open menu')}
 window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',show);show();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('seen',e.isIntersecting)})},{threshold:.15});
+document.querySelectorAll('.cta,.contact-banner').forEach(function(el){el.classList.add('reveal');io.observe(el)});
+
+document.addEventListener('touchstart',function(){},{passive:true});
 })();
 </script>
 </body>
