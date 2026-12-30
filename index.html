@@ -238,34 +238,60 @@ nav a:hover{transform:translateY(-2px)}
 @keyframes illustration-enter{from{opacity:0;transform:translateX(28px)}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 #home .hero h1,#home .hero p,#about-me h1,#about-me p,#home>h2,#home>p,#home .exam-cta h2,#home .exam-cta p,.reveal:not(.seen) :is(strong,h2,p,.badge,.btn,.btn-outline){opacity:1!important}}
-/* ===== Christmas theme ===== */
-/* ===== Santa hat on logo ===== */
-.logo-wrap{--hat-w:3.2rem;--hat-x:.9rem;--hat-y:-8rem;--hat-r:-9deg;position:relative;display:inline-block;line-height:0;animation:logo-live 3s ease-in-out infinite}
+/* ===== New Year celebration theme ===== */
+.logo-wrap{position:relative;display:inline-block;line-height:0;animation:logo-live 3s ease-in-out infinite}
 .logo-wrap img{animation:none}
 .logo:hover img,.logo:active img{scale:1}
-.logo-wrap .hat{position:absolute;z-index:2;pointer-events:none;top:var(--hat-y);left:var(--hat-x);width:var(--hat-w);height:auto;transform:rotate(var(--hat-r));transform-origin:50% 85%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-@media(max-width:640px){.logo-wrap{--hat-w:2.9rem;--hat-x:1.4rem;--hat-y:-.4rem}}
-.xmas-badge{display:none}
-body.xmas{--brand:#1b7a4b;--brand-ink:#fff;--accent:#f2b134}
-body.xmas .xmas-badge{display:block;width:fit-content;margin:0 auto 1rem;padding:.4rem 1rem;border-radius:999px;background:rgba(242,177,52,.18);border:1px solid var(--accent);color:#ffd877;font-weight:800;letter-spacing:.03em;opacity:0;animation:content-enter .7s ease-out .05s forwards}
-body.xmas .hero{background:linear-gradient(135deg,rgba(150,20,30,.68),rgba(10,70,45,.78)),url('https://raw.githubusercontent.com/tantan885-sudo/LemmaLap/12b3ce0899bc1cacac0a0583e2a9e122398b2340/photo_2026-11-14_18-02-43.jpg?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat}
-body.xmas .btn-getstart{background:#d82b2b;color:#fff;box-shadow:0 4px 12px rgba(216,43,43,.35)}
-body.xmas .btn{background-color:#f2b134;color:#14233c}
-body.xmas .btn.alt{background-color:#1b7a4b;color:#fff}
-body.xmas .exam-cta h2{color:#d82b2b}
-/* ===== Santa car scene ===== */
-.cta{background:linear-gradient(rgba(10,17,32,.72),rgba(10,17,32,.72)),url('https://raw.githubusercontent.com/tantan885-sudo/LemmaLap/12b3ce0899bc1cacac0a0583e2a9e122398b2340/photo_2026-11-14_18-02-48.jpg?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;color:#fff;border:1px solid var(--line);border-radius:14px;padding-bottom:9rem}
+.newyear-badge{display:none}
+body.new-year{--brand:#7957d5;--brand-ink:#fff;--accent:#ffd166;--baby-blue:#65d8e8}
+body.new-year .newyear-badge{display:block;width:fit-content;margin:0 auto 1rem;padding:.4rem 1rem;border-radius:999px;background:rgba(255,209,102,.16);border:1px solid var(--accent);color:#ffe39a;font-weight:800;letter-spacing:.04em;opacity:0;animation:content-enter .7s ease-out .05s forwards}
+body.new-year .hero{background:linear-gradient(135deg,rgba(22,20,70,.76),rgba(89,37,123,.64),rgba(8,100,116,.7)),url('https://raw.githubusercontent.com/tantan885-sudo/LemmaLap/12b3ce0899bc1cacac0a0583e2a9e122398b2340/photo_2026-11-14_18-02-43.jpg?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat}
+body.new-year .btn-getstart{background:#ffd166;color:#14233c;box-shadow:0 4px 16px rgba(255,209,102,.4)}
+body.new-year .btn{background-color:#ffd166;color:#14233c}
+body.new-year .btn.alt{background-color:#65d8e8;color:#14233c}
+body.new-year .exam-cta h2{color:#7957d5}
+/* New Year confetti celebration scene */
+.cta{background:linear-gradient(135deg,rgba(18,20,65,.88),rgba(65,34,99,.84),rgba(8,84,102,.82)),url('https://raw.githubusercontent.com/tantan885-sudo/LemmaLap/12b3ce0899bc1cacac0a0583e2a9e122398b2340/photo_2026-11-14_18-02-48.jpg?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;color:#fff;border:1px solid var(--line);border-radius:14px;padding-bottom:9rem}
 .cta::before{display:none}
-.cta>*:not(.xmas-scene){position:relative;z-index:2}
-.xmas-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.flake{position:absolute;top:-1.5rem;color:#fff;opacity:.55;animation:snow linear infinite}
-@keyframes snow{to{transform:translateY(26rem) rotate(180deg)}}
+.cta>*:not(.newyear-scene){position:relative;z-index:2}
+.newyear-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.confetti{position:absolute;top:-1.5rem;opacity:.9;animation:confetti-fall linear infinite;text-shadow:0 1px 8px rgba(255,255,255,.35)}
+@keyframes confetti-fall{to{transform:translateY(26rem) rotate(540deg)}}
 @media(max-width:640px){.cta{padding-bottom:7rem}}
+/* Midnight fireworks celebration theme */
+body.new-year{--bg:#f3f6fb;--surface:#fff;--ink:#14213d;--muted:#53627c;--line:#d8e0ed;--brand:#176b78;--brand-ink:#fff;--accent:#e6b85c;--baby-blue:#71d5df;--hero:#09152b;--hero-ink:#fff}
+@media(prefers-color-scheme:dark){body.new-year:not([data-theme="light"]){--bg:#091222;--surface:#111e35;--ink:#edf2fb;--muted:#aab8cf;--line:#283955;--brand:#6bd2dc;--brand-ink:#091222;--accent:#f2c66d}}
+:root[data-theme="dark"] body.new-year{--bg:#091222;--surface:#111e35;--ink:#edf2fb;--muted:#aab8cf;--line:#283955;--brand:#6bd2dc;--brand-ink:#091222;--accent:#f2c66d}
+body.new-year .hero{background:radial-gradient(ellipse at 50% 115%,rgba(34,129,150,.35),transparent 50%),linear-gradient(135deg,rgba(7,18,39,.86),rgba(18,38,70,.72)),url('https://raw.githubusercontent.com/tantan885-sudo/LemmaLap/12b3ce0899bc1cacac0a0583e2a9e122398b2340/photo_2026-11-14_18-02-43.jpg?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;border-bottom:1px solid rgba(230,184,92,.4)}
+body.new-year .newyear-badge{background:rgba(230,184,92,.12);border-color:rgba(230,184,92,.7);color:#f5d991}
+body.new-year .btn-getstart,body.new-year .btn{background-color:#f2c66d;color:#14213d}
+body.new-year .btn.alt{background-color:#71d5df;color:#091a2e}
+body.new-year .exam-cta h2{color:var(--brand)}
+body.new-year .tile{border:1px solid rgba(230,184,92,.22);box-shadow:0 12px 32px rgba(10,25,50,.16)}
+body.new-year .cta{background:radial-gradient(ellipse at 50% 120%,rgba(27,119,139,.25),transparent 56%),linear-gradient(135deg,rgba(9,21,43,.48),rgba(20,37,68,.42) 58%,rgba(11,38,56,.48)),url('https://raw.githubusercontent.com/tantan885-sudo/LemmaLap/12b3ce0899bc1cacac0a0583e2a9e122398b2340/photo_2026-11-14_18-02-48.jpg?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;border:1px solid rgba(230,184,92,.45);box-shadow:0 18px 48px rgba(11,28,54,.2)}
+body.new-year .cta::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 22%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 82% 18%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 70% 76%,rgba(242,198,109,.9) 0 1px,transparent 2px),radial-gradient(circle at 34% 68%,rgba(255,255,255,.7) 0 1px,transparent 2px);opacity:.8}
+body.new-year .cta>*:not(.newyear-scene){z-index:2}
+.newyear-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+body.new-year{--bg:#091222;--surface:#111e35;--ink:#edf2fb;--muted:#aab8cf;--line:#283955;--brand:#6bd2dc;--brand-ink:#091222;--accent:#f2c66d;--baby-blue:#71d5df;--hero:#09152b;--hero-ink:#fff;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 0%,rgba(32,83,126,.32),transparent 48%),linear-gradient(180deg,#091222,#0c1930 55%,#091222);background-attachment:fixed}
+body.new-year>main,body.new-year>footer{position:relative;z-index:1}
+/* Keep the fireworks visible behind every page's content. */
+body.new-year main .view{background-color:transparent!important}
+body.new-year main .view::after{background:transparent!important}
+.firework{--firework-color:#ffe7a3;position:absolute;width:clamp(3.5rem,9vw,6rem);aspect-ratio:1;opacity:0;animation:firework-burst 3.8s ease-out infinite;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--firework-color),transparent 35%))}
+.firework:nth-child(4n+2){--firework-color:#79e7ff}
+.firework:nth-child(4n+3){--firework-color:#ff8ccf}
+.firework:nth-child(4n){--firework-color:#a99aff}
+.firework::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg,var(--firework-color) 0deg 2deg,transparent 2deg 15deg);mask:radial-gradient(circle,transparent 0 13%,#000 17% 47%,transparent 52%)}
+.firework::after{content:"";position:absolute;inset:42%;border-radius:50%;background:#fff5cf;box-shadow:0 0 16px 5px var(--firework-color)}
+@media(max-width:640px){.firework{width:clamp(3rem,12vw,4.5rem)}}
+@supports not (color:color-mix(in srgb,red,transparent)){.firework{filter:drop-shadow(0 0 8px rgba(255,211,120,.55))}}
+@keyframes firework-burst{0%,100%{opacity:0;transform:scale(.18) rotate(-12deg)}15%{opacity:.9}55%{opacity:.42;transform:scale(1) rotate(12deg)}80%{opacity:0;transform:scale(1.12) rotate(20deg)}}
+@media(prefers-reduced-motion:reduce){.firework{animation:none;opacity:.45;transform:scale(.8)}}
 </style>
 </head>
-<body class="xmas">
+<body class="new-year">
 <header><div class="bar">
-<a class="logo" href="#home" aria-label="LemmaLap"><span class="logo-wrap"><img src="https://raw.githubusercontent.com/tantan885-sudo/LemmaLap/refs/heads/main/imsela_remove_bg520.png" alt=""><svg class="hat" viewBox="0 0 64 56" aria-hidden="true"><path d="M8 40 Q14 6 46 8 Q44 20 56 40Z" fill="#d82b2b"/><rect x="4" y="36" width="56" height="14" rx="7" fill="#fff"/><circle cx="48" cy="8" r="7" fill="#fff"/></svg></span><span class="logo-text" aria-hidden="true"><span>L</span><span>e</span><span>m</span><span>m</span><span>a</span><span>L</span><span>a</span><span>p</span></span></a>
+<a class="logo" href="#home" aria-label="LemmaLap"><span class="logo-wrap"><img src="https://raw.githubusercontent.com/tantan885-sudo/LemmaLap/refs/heads/main/imsela_remove_bg520.png" alt=""></span><span class="logo-text" aria-hidden="true"><span>L</span><span>e</span><span>m</span><span>m</span><span>a</span><span>L</span><span>a</span><span>p</span></span></a>
 <div class="header-actions">
 <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
 <button class="theme-toggle" type="button" aria-label="Switch to night mode" title="Switch to night mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">🌙</span></button>
@@ -279,7 +305,7 @@ body.xmas .exam-cta h2{color:#d82b2b}
 <main>
 <section class="view" id="home">
 <div class="hero"><div>
-<span class="xmas-badge">🎄 Merry Christmas</span>
+<span class="newyear-badge">✨ Happy New Year! ✨</span>
 <h1>Welcome to LemmaLap</h1>
 <p>Your go-to platform for educational content, resources, and connection. Created for students who want to learn, grow, and stay inspired.</p>
 <!-- Get Start Button (Baby Blue color) -->
@@ -351,7 +377,7 @@ body.xmas .exam-cta h2{color:#d82b2b}
 <section class="view page" id="mcqs-list"><h2>ជ្រើសរើសរៀនឯកសារ MCQs</h2><ul class="list"><li><a href="https://tantan885-sudo.github.io/1_BBA_PreExam/1_BBA.html">1- វិទ្យាសាស្រ្តមូលដ្ឋាន (Basic science) -360</a></li><li><a href="https://tantan885-sudo.github.io/2_BBA_PreExam/2_BBA.html">2- វិទ្យាសាស្រ្តមូលដ្ឋានគ្រឹះ (Basic science Foundation) -378</a></li><li><a href="https://tantan885-sudo.github.io/3_BBA_PreExam/3_BBA.html">3- បែបបទថែទាំ (Nursing Process) -38</a></li><li><a href="https://tantan885-sudo.github.io/4_BBA_PreExam/4_BBA.html">4- ការថែទាំម្ដាយ និង ទារក (Maternal &amp; Child Nursing)-500</a></li><li><a href="https://tantan885-sudo.github.io/5_BBA_PreExam/5_BBA.html">5- ការថែទាំមនុស្សពេញវ័យ (Adult Nursing)-473</a></li><li><a href="https://tantan885-sudo.github.io/5_BBA_PreExam/6_BBA.html">6- ការលើកកម្ពស់ទម្រង់ការថែទាំ (Fundamantal Nursing)-489</a></li><li><span>MCQ ADM Exit Exam 956 (1)</span></li><li><span>MCQ ADM Exit Exam 980 (2)</span></li></ul></section>
 <section class="view page" id="maths-exams"><h2>រៀនធ្វើវិញ្ញាសាត្រៀមប្រលងបាក់ឌុប</h2><ul class="list"><li><a href="https://sites.google.com/view/lemma-lap/1">វិញ្ញាសាទី១</a></li><li><a href="https://sites.google.com/view/lemma-lap/1/1-1">វិញ្ញាសាទី២</a></li><li><a href="https://sites.google.com/view/lemma-lap/1/1-2">វិញ្ញាសាទី៣</a></li><li><a href="https://sites.google.com/view/lemma-lap/1/1-3">វិញ្ញាសាទី៤</a></li><li><a href="https://sites.google.com/view/lemma-lap/1/1-4">វិញ្ញាសាទី៥</a></li></ul></section>
 <div class="cta" id="cta">
-<div class="xmas-scene" aria-hidden="true">
+<div class="newyear-scene" aria-hidden="true">
 
 </div>
 <strong>Any comments / suggestions for our site?</strong><p>Contact us through our official Platforms by Click here to redirect.</p><button class="btn support-cta" type="button" data-open-donate>SUPPORT US</button><br><a class="btn alt" href="#contact-us">CONTACT US</a></div>
@@ -402,17 +428,22 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.cla
 document.querySelectorAll('.cta,.contact-banner').forEach(function(el){el.classList.add('reveal');io.observe(el)});
 
 (function(){
-var scene=document.querySelector('.xmas-scene');if(!scene)return;
-var i,s,g;
-for(i=0;i<26;i++){
- s=document.createElement('span');s.className='flake';s.textContent='❄';
- s.style.left=(Math.random()*100)+'%';
- s.style.fontSize=(.6+Math.random()*.9)+'rem';
- s.style.animationDuration=(6+Math.random()*7)+'s';
- s.style.animationDelay=(-Math.random()*10)+'s';
- scene.appendChild(s);
-}
-
+var scene=document.querySelector('.newyear-scene');if(!scene)return;
+document.body.appendChild(scene);
+var positions=[
+ ['8%','14%'],['25%','22%'],['43%','12%'],['61%','20%'],['82%','13%'],['94%','28%'],
+ ['15%','39%'],['35%','43%'],['55%','36%'],['75%','46%'],['91%','55%'],['5%','61%'],
+ ['22%','72%'],['42%','62%'],['63%','75%'],['84%','68%'],['12%','88%'],['32%','91%'],
+ ['53%','87%'],['73%','92%'],['94%','84%'],['48%','28%'],['68%','55%'],['28%','54%']
+];
+positions.forEach(function(position,index){
+ var burst=document.createElement('span');
+ burst.className='firework';
+ burst.style.left=position[0];
+ burst.style.top=position[1];
+ burst.style.animationDelay=(index*.3)+'s';
+ scene.appendChild(burst);
+});
 })();
 document.addEventListener('touchstart',function(){},{passive:true});
 })();
